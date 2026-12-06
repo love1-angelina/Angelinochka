@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Ангелины</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Infant:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe4ec;--card:#fff5f8;--ink:#6b3a4e;--soft:#b07a90;--pink:#ff9ec0;--glow:rgba(255,120,170,.55);--line:#ffc9db;--pat:#f6b4cc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b1a23;--card:#3a2430;--ink:#ffdce8;--soft:#d9a3b9;--pink:#e57aa3;--glow:rgba(255,130,180,.5);--line:#5b3646;--pat:#4d2c3d}}
+:root[data-theme="dark"]{--bg:#2b1a23;--card:#3a2430;--ink:#ffdce8;--soft:#d9a3b9;--pink:#e57aa3;--glow:rgba(255,130,180,.5);--line:#5b3646;--pat:#4d2c3d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Cormorant Infant",Georgia,serif;font-size:1.15rem;padding:0 14px 110px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;color:var(--pat);pointer-events:none}
+h1,h2,.fancy{font-family:"Marck Script","Cormorant Infant",Georgia,serif;font-weight:normal}
+header{display:flex;gap:10px;align-items:flex-start;padding:14px 0 8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+nav{flex:1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-right:48px}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer;box-shadow:0 0 14px var(--glow);transition:box-shadow .2s,transform .2s}
+button:hover,button.on{box-shadow:0 0 22px var(--glow);transform:translateY(-1px)}
+@keyframes glow{0%,100%{box-shadow:0 0 8px var(--glow)}50%{box-shadow:0 0 24px 4px var(--glow)}}
+button{animation:glow 3s ease-in-out infinite}
+button:hover{animation-duration:1.2s}
+@media (prefers-reduced-motion:reduce){button{animation:none}}
+button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+#gear{width:46px;height:46px;padding:0;flex:none;display:flex;align-items:center;justify-content:center;border:3px solid #c42b6b;background:var(--card)}#gear svg{width:28px;height:28px;fill:#ff8fb8;stroke:#c42b6b;stroke-width:1.8;stroke-linejoin:round}
+#menu{display:none;position:absolute;top:60px;left:0;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 0 22px var(--glow);z-index:20;flex-direction:column;gap:8px;min-width:210px}
+#menu.show{display:flex}
+section{display:none;max-width:760px;margin:14px auto}
+section.show{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px;margin-bottom:16px;box-shadow:0 0 18px rgba(255,150,190,.25)}
+h1,h2{text-align:center;margin:6px 0 14px}
+h1{font-size:2.2rem}h2{font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.grid div{background:var(--bg);border-radius:20px;padding:12px 4px}
+.grid b{display:block;font-size:1.8rem;font-family:"Marck Script",serif;font-weight:normal}
+.grid span{font-size:.9rem;color:var(--soft)}
+.tot{text-align:center;color:var(--soft);margin:12px 0 0}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:12px;outline:none}
+textarea{resize:vertical;min-height:90px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.desc{white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+.desc a{color:var(--ink);text-decoration-color:var(--pink)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.it{position:relative;border-radius:24px;overflow:hidden;border:2px solid var(--line);background:var(--card);aspect-ratio:1}
+.it img,.it video{width:100%;height:100%;object-fit:cover;display:block}
+.it button{position:absolute;top:8px;right:8px;padding:4px 12px;font-size:.9rem}
+.note{position:relative;padding-right:100px}
+.note small{display:block;color:var(--soft);margin-bottom:6px}
+.note>button{position:absolute;top:14px;right:14px;padding:6px 14px;font-size:.9rem}
+.pics{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pics img{width:96px;height:96px;object-fit:cover;border-radius:18px;border:2px solid var(--line)}
+.empty{text-align:center;color:var(--soft);padding:30px 0}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:62px;height:62px;padding:0;font-size:2rem;line-height:1;background:var(--pink);color:#fff;border-color:var(--pink);z-index:6;display:none}
+.fab.show{display:block}
+.ov{position:fixed;inset:0;background:rgba(80,30,50,.35);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:14px}
+.ov.show{display:flex}
+.sheet{background:var(--card);border-radius:30px;padding:20px;width:100%;max-width:560px}
+ol.why{margin:0;padding-left:2.4rem;line-height:1.7}
+ol.why li::marker{color:var(--pink);font-family:"Marck Script",serif}
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity .7s}
+#intro.out{opacity:0;pointer-events:none}
+#intro span{display:inline-block;font-family:"Marck Script",serif;font-size:clamp(2.4rem,11vw,4.2rem);color:var(--ink);text-shadow:0 0 18px var(--glow);will-change:transform}
+.gt{width:100%;border-collapse:separate;border-spacing:0 6px}.gt th{font-weight:normal;color:var(--soft);text-align:left;font-size:.95rem;padding:0 10px}.gt td{background:var(--bg);padding:8px 10px;vertical-align:middle;overflow-wrap:anywhere}.gt td:first-child{border-radius:20px 0 0 20px;width:50px}.gt td:last-child{border-radius:0 20px 20px 0;width:50px;text-align:center}.gt input{padding:8px 12px;background:var(--card)}.gt tr.dn td:nth-child(2){text-decoration:line-through;color:var(--soft)}
+.ck{width:32px;height:32px;padding:0;border-radius:50%;line-height:1;font-size:1.1rem}.ck.done{background:var(--pink);color:#fff;border-color:var(--pink)}
+.gi{width:1.15em;height:1.15em;vertical-align:-.25em;fill:#ff8fb8;stroke:#c42b6b;stroke-width:1.8;stroke-linejoin:round}
+@media(max-width:420px){.grid b{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header>
+<button id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<nav>
+<button data-s="us" class="on">Мы</button>
+<button data-s="gal">Галерея</button>
+<button data-s="notes">Записи</button>
+<button data-s="goals">Цели</button>
+<button data-s="why">100 причин</button>
+</nav>
+<div id="menu">
+<button id="mEdit">Редактировать</button>
+<button id="mSong">Выбрать песню</button>
+<button id="mPlay">Музыка вкл/выкл</button>
+</div>
+</header>
+
+<section id="us" class="show">
+<div class="card">
+<h1>Мы вместе уже</h1>
+<div class="grid"><div><b id="d">0</b><span>дней</span></div><div><b id="h">0</b><span>часов</span></div><div><b id="m">0</b><span>минут</span></div><div><b id="s">0</b><span>секунд</span></div></div>
+<p class="tot" id="tot"></p>
+</div>
+<div class="card">
+<h2>Наше знакомство</h2>
+<div id="descView" class="desc"></div>
+<div id="editBox" style="display:none">
+<p style="margin:0 0 6px;color:var(--soft)">Дата и время знакомства</p>
+<input type="datetime-local" id="dt">
+<p style="margin:12px 0 6px;color:var(--soft)">Краткое описание</p>
+<textarea id="ds" placeholder="Как мы познакомились…"></textarea>
+<div class="row"><button id="saveBtn" class="on">Сохранить</button></div>
+</div>
+</div>
+</section>
+
+<section id="gal"><h2>Галерея</h2><div class="gal" id="galList"></div></section>
+<section id="notes"><h2>Записи</h2><div id="noteList"></div></section>
+<section id="why"><div class="card"><h2>100 причин, почему я тебя люблю</h2><ol class="why" id="whyList"></ol></div></section>
+
+<section id="goals"><h2>Цели</h2>
+<div class="card"><input id="gIn" placeholder="Моя новая цель…"><div class="row"><button id="gAdd" class="on">Добавить цель</button></div></div>
+<div id="goalList"></div></section>
+
+<button class="fab" id="fab" aria-label="Добавить">+</button>
+<input type="file" id="file" accept="image/*,video/*" multiple hidden>
+<input type="file" id="nfile" accept="image/*" multiple hidden>
+<input type="file" id="song" accept="audio/*" hidden>
+
+<div class="ov" id="ov"><div class="sheet">
+<h2>Новая запись</h2>
+<textarea id="nt" placeholder="Что у тебя на душе… Сюда же можно вставить ссылку"></textarea>
+<div class="row"><button id="nPic">Прикрепить фото</button><span id="nCnt" style="align-self:center;color:var(--soft)"></span></div>
+<div class="row"><button id="nCancel">Отмена</button><button id="nSave" class="on">Сохранить</button></div>
+</div></div>
+
+<div id="intro"><div id="introText"></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function lsGet(k,def){try{var v=localStorage.getItem(k);return v===null?def:JSON.parse(v)}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* Приветствие */
+function runIntro(){
+  var ov=$('intro');
+  if(!ov){ov=document.createElement('div');ov.id='intro';ov.innerHTML='<div id="introText"></div>';document.body.appendChild(ov)}
+  var t='Привет, любимая',box=$('introText'),W=innerWidth,H=innerHeight;
+  t.split('').forEach(function(c,i){
+    var s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;
+    var a=Math.random()*6.283,r=Math.max(W,H)*(.5+Math.random()*.5);
+    s.style.transform='translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate('+((Math.random()-.5)*720)+'deg) scale(.3)';
+    s.style.opacity=0;s.dataset.i=i;box.appendChild(s);
+  });
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    box.querySelectorAll('span').forEach(function(s){
+      s.style.transition='transform 1.5s cubic-bezier(.2,.9,.3,1.1) '+(s.dataset.i*70)+'ms,opacity .6s '+(s.dataset.i*70)+'ms';
+      s.style.transform='none';s.style.opacity=1;
+    });
+  })});
+  function end(){ov.classList.add('out');setTimeout(function(){ov.remove()},800)}
+  setTimeout(end,3700);
+  ov.onclick=end;
+}
+runIntro();
+addEventListener('pageshow',function(e){if(e.persisted&&!$('intro'))runIntro()});
+var hiddenAt=0;
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)hiddenAt=Date.now();
+  else if(hiddenAt&&Date.now()-hiddenAt>3000&&!$('intro'))runIntro();
+});
+
+/* Навигация */
+var cur='us',SECS=['us','gal','notes','goals','why'];
+function show(s){
+  cur=s;
+  SECS.forEach(function(x){$(x).classList.toggle('show',x===s)});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});
+  $('fab').classList.toggle('show',s==='gal'||s==='notes');
+  try{history.replaceState(null,'','#'+s)}catch(e){}
+  scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.s)}});
+var hs=location.hash.slice(1);if(SECS.indexOf(hs)>-1)show(hs);
+
+/* Счётчик */
+var start=lsGet('start',''),desc=lsGet('desc','');
+function tick(){
+  if(!start){['d','h','m','s'].forEach(function(i){$(i).textContent='–'});$('tot').innerHTML='Укажите дату знакомства: '+GEAR+' → «Редактировать»';return}
+  var ms=Math.abs(Date.now()-new Date(start).getTime());
+  $('d').textContent=Math.floor(ms/864e5);
+  $('h').textContent=Math.floor(ms%864e5/36e5);
+  $('m').textContent=Math.floor(ms%36e5/6e4);
+  $('s').textContent=Math.floor(ms%6e4/1e3);
+  $('tot').textContent='Это '+Math.floor(ms/36e5).toLocaleString('ru-RU')+' часов вместе ♡';
+}
+var gi=$('gear').querySelector('svg').cloneNode(true);gi.setAttribute('class','gi');var GEAR=gi.outerHTML;
+function renderDesc(){
+  if(desc)$('descView').textContent=desc;
+  else $('descView').innerHTML='Здесь будет история нашего знакомства. Нажмите '+GEAR+' → «Редактировать», чтобы написать её.';
+}
+$('saveBtn').onclick=function(){
+  start=$('dt').value;desc=$('ds').value.trim();
+  lsSet('start',start);lsSet('desc',desc);
+  $('editBox').style.display='none';$('descView').style.display='';
+  renderDesc();tick();
+};
+renderDesc();tick();setInterval(tick,1000);
+
+/* Настройки */
+$('gear').onclick=function(e){e.stopPropagation();$('menu').classList.toggle('show')};
+document.addEventListener('click',function(e){if(!$('menu').contains(e.target))$('menu').classList.remove('show')});
+$('mEdit').onclick=function(){
+  $('menu').classList.remove('show');show('us');
+  $('dt').value=start;$('ds').value=desc;
+  $('editBox').style.display='block';$('descView').style.display='none';
+};
+
+/* IndexedDB */
+var db=null,urls=[],nurls=[];
+function openDB(){return new Promise(function(res){
+  try{var r=indexedDB.open('angelina',1);
+  r.onupgradeneeded=function(){r.result.createObjectStore('media',{keyPath:'id',autoIncrement:true})};
+  r.onsuccess=function(){db=r.result;res()};r.onerror=function(){res()}}catch(e){res()}
+})}
+function store(m){return db.transaction('media',m||'readonly').objectStore('media')}
+function allMedia(){return new Promise(function(res){
+  if(!db)return res([]);
+  var q=store().getAll();q.onsuccess=function(){res(q.result)};q.onerror=function(){res([])}
+})}
+function getM(id){return new Promise(function(res){
+  if(!db)return res(null);
+  var q=store().get(id);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}
+})}
+function putMedia(f,kind){return new Promise(function(res){
+  if(!db)return res(null);
+  var t=db.transaction('media','readwrite'),r=t.objectStore('media').add({blob:f,type:f.type,kind:kind});
+  t.oncomplete=function(){res(r.result)};t.onerror=function(){res(null)}
+})}
+function delMedia(id){return new Promise(function(res){
+  if(!db||id==null)return res();
+  var t=db.transaction('media','readwrite');t.objectStore('media').delete(id);t.oncomplete=res;t.onerror=res
+})}
+
+/* Галерея */
+async function renderGal(){
+  urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+  var box=$('galList'),items=(await allMedia()).filter(function(m){return !m.kind||m.kind==='g'});
+  box.innerHTML='';
+  if(!items.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">Пока пусто. Нажмите +, чтобы добавить фото или видео.</div>';return}
+  items.forEach(function(m){
+    var u=URL.createObjectURL(m.blob);urls.push(u);
+    var d=document.createElement('div');d.className='it';
+    var el=document.createElement(m.type.indexOf('video')===0?'video':'img');
+    el.src=u;if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true}
+    var b=document.createElement('button');b.textContent='Убрать';
+    b.onclick=async function(){
+      if(b.dataset.sure){await delMedia(m.id);renderGal()}
+      else{b.dataset.sure=1;b.textContent='Точно?';setTimeout(function(){b.dataset.sure='';b.textContent='Убрать'},2500)}
+    };
+    d.appendChild(el);d.appendChild(b);box.appendChild(d);
+  });
+}
+$('file').onchange=async function(e){
+  for(var i=0;i<e.target.files.length;i++)await putMedia(e.target.files[i],'g');
+  e.target.value='';renderGal();
+};
+
+/* Записи */
+var notes=lsGet('notes',[]),pend=[];
+function linkify(box,text){
+  text.split(/(https?:\/\/[^\s]+)/g).forEach(function(p,i){
+    if(i%2){var a=document.createElement('a');a.href=p;a.textContent=p;a.target='_blank';a.rel='noopener noreferrer';box.appendChild(a)}
+    else box.appendChild(document.createTextNode(p));
+  });
+}
+async function renderNotes(){
+  nurls.forEach(function(u){URL.revokeObjectURL(u)});nurls=[];
+  var box=$('noteList');box.innerHTML='';
+  if(!notes.length){box.innerHTML='<div class="empty">Здесь пока нет записей. Нажмите +, чтобы написать.</div>';return}
+  for(var k=notes.length-1;k>=0;k--){
+    (function(n){
+      var d=document.createElement('div');d.className='card note';
+      var s=document.createElement('small');s.textContent=new Date(n.t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+      var p=document.createElement('div');p.className='desc';linkify(p,n.x||'');
+      var pics=document.createElement('div');pics.className='pics';
+      (n.p||[]).forEach(async function(id){
+        var m=await getM(id);if(!m)return;
+        var u=URL.createObjectURL(m.blob);nurls.push(u);
+        var im=document.createElement('img');im.src=u;pics.appendChild(im);
+      });
+      var b=document.createElement('button');b.textContent='Стереть';
+      b.onclick=async function(){
+        if(b.dataset.sure){
+          for(var i=0;i<(n.p||[]).length;i++)await delMedia(n.p[i]);
+          notes=notes.filter(function(q){return q.t!==n.t});lsSet('notes',notes);renderNotes();
+        }else{b.dataset.sure=1;b.textContent='Точно?';setTimeout(function(){b.dataset.sure='';b.textContent='Стереть'},2500)}
+      };
+      d.appendChild(s);d.appendChild(p);d.appendChild(pics);d.appendChild(b);box.appendChild(d);
+    })(notes[k]);
+  }
+}
+$('nPic').onclick=function(){$('nfile').click()};
+$('nfile').onchange=function(e){
+  for(var i=0;i<e.target.files.length;i++)pend.push(e.target.files[i]);
+  e.target.value='';$('nCnt').textContent=pend.length?'Фото: '+pend.length:'';
+};
+function closeSheet(){$('ov').classList.remove('show');$('nt').value='';pend=[];$('nCnt').textContent=''}
+$('nCancel').onclick=closeSheet;
+$('nSave').onclick=async function(){
+  var x=$('nt').value.trim();if(!x&&!pend.length)return;
+  var ids=[];
+  for(var i=0;i<pend.length;i++){var id=await putMedia(pend[i],'n');if(id!=null)ids.push(id)}
+  notes.push({t:Date.now(),x:x,p:ids});lsSet('notes',notes);
+  closeSheet();renderNotes();
+};
+
+/* Кнопка + */
+$('fab').onclick=function(){
+  if(cur==='gal')$('file').click();
+  else{$('ov').classList.add('show');$('nt').focus()}
+};
+
+/* Музыка */
+var audio=null,started=false;
+async function setupAudio(blob){
+  if(audio){audio.pause();URL.revokeObjectURL(audio.src)}
+  audio=new Audio(URL.createObjectURL(blob));audio.loop=true;audio.volume=1;
+}
+function tryPlay(){
+  if(audio&&!started)audio.play().then(function(){started=true}).catch(function(){});
+}
+['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,function h(){
+  tryPlay();if(started)document.removeEventListener(ev,h);
+})});
+$('mSong').onclick=function(){$('menu').classList.remove('show');$('song').click()};
+$('song').onchange=async function(e){
+  var f=e.target.files[0];if(!f)return;
+  var old=lsGet('musicId',null);
+  var id=await putMedia(f,'m');
+  if(id!=null){await delMedia(old);lsSet('musicId',id)}
+  await setupAudio(f);started=false;tryPlay();e.target.value='';
+};
+$('mPlay').onclick=function(){
+  $('menu').classList.remove('show');
+  if(!audio){$('song').click();return}
+  if(audio.paused){audio.play().then(function(){started=true}).catch(function(){})}else audio.pause();
+};
+
+/* 100 причин */
+var WHY=['За твою улыбку, от которой светлее весь день','За твой звонкий смех','За твои добрые глаза','За то, что рядом с тобой мне спокойно','За твоё тёплое «доброе утро»','За то, что ты умеешь слушать','За твою нежность','За то, что ты веришь в меня','За твои объятия, в которых хочется остаться','За твой голос','За то, что с тобой обычные дни становятся особенными','За твою искренность','За заботу о близких','За твоё терпение','За то, что с тобой можно просто помолчать','За твои милые странности','За поддержку в трудные минуты','За твоё чувство юмора','За умение прощать','За твою красоту, снаружи и внутри','За то, что ты делаешь меня лучше','За сообщения, от которых я улыбаюсь','За то, что ты помнишь важные мелочи','За твою храбрость','За то, что ты умеешь радоваться простым вещам','За твоё тепло','За то, как ты смотришь на меня','За мечты, которыми ты делишься','За то, что ты не боишься быть собой','За твою мудрость','За то, что с тобой я чувствую себя дома','За твои тёплые руки','За наши долгие разговоры','За то, что ты замечаешь хорошее в людях','За твоё упорство','За твою мягкость','За то, что ты умеешь удивлять','За наши тихие вечера вдвоём','За то, что ты никогда не сдаёшься','За твою доброту к тем, кто слабее','За то, что ты сама — подарок','За твою женственность','За то, что ты не даёшь мне грустить','За твои идеи','За мысли о тебе перед сном','За то, что ты честна со мной','За способность согреть даже в холодный день','За нежную заботу, когда мне плохо','За то, что ты радуешься моим успехам','За то, что ты принимаешь меня таким, какой я есть','За твою лёгкость','За твою силу','За то, что ты умеешь вдохновлять','За глаза, в которых можно утонуть','За твои смешные шутки','За твоё доверие','За то, что ты рядом','За каждое «я скучаю»','За твои тёплые слова','За то, что ты умеешь ждать','За твою преданность','За то, что с тобой не страшно мечтать о будущем','За аромат, который я узнаю среди тысячи','За твой неповторимый стиль','За твою непосредственность','За твою рассудительность','За твою щедрость','За то, что ты умеешь поднять настроение','За твой взгляд на мир','За то, что ты сделала мою жизнь ярче','За наши общие воспоминания','За то, что мы понимаем друг друга без слов','За умение мириться после ссор','За твою грацию','За то, что ты всегда на моей стороне','За твоё любопытство','За твою ласку','За твою живую душу','За твою скромность','За твою уверенность в себе','За то, что ты умеешь любить по-настоящему','За умение видеть красоту вокруг','За вопрос «как ты?», в котором слышна забота','За твою верность','За твою игривость','За твою открытость','За твою энергию','За то, что ты делаешь меня счастливым','За твои прикосновения','За то, что ты мой лучший друг','За мурашки, когда ты рядом','За то, что ты выбрала меня','За планы на будущее, которые мы строим','За твоё обаяние','За твою душевность','За то, что ты учишь меня быть нежнее','За то, что с тобой время летит незаметно','За каждый день, что мы вместе','За то, что ты есть в моей жизни','За то, что я просто люблю тебя'];
+WHY.forEach(function(t){var li=document.createElement('li');li.textContent=t;$('whyList').appendChild(li)});
+
+/* Цели */
+var goals=lsGet('goals',[]),focusId=null;
+function saveGoals(){lsSet('goals',goals);renderGoals()}
+function addGoal(){
+  var v=$('gIn').value.trim();if(!v)return;
+  var g={id:Date.now(),t:v,items:[]};goals.push(g);focusId=g.id;$('gIn').value='';saveGoals();
+}
+$('gAdd').onclick=addGoal;
+$('gIn').onkeydown=function(e){if(e.key==='Enter')addGoal()};
+function renderGoals(){
+  var box=$('goalList');box.innerHTML='';
+  if(!goals.length){box.innerHTML='<div class="empty">Целей пока нет. Напишите первую выше.</div>';return}
+  goals.forEach(function(g){
+    var c=document.createElement('div');c.className='card';
+    var h=document.createElement('h2');h.textContent=g.t;c.appendChild(h);
+    var done=g.items.filter(function(i){return i.d}).length;
+    var pr=document.createElement('p');pr.className='tot';pr.style.margin='0 0 8px';
+    pr.textContent=g.items.length?'Готово: '+done+' из '+g.items.length:'';c.appendChild(pr);
+    var tb=document.createElement('table');tb.className='gt';
+    tb.innerHTML='<thead><tr><th></th><th>Что потребуется</th><th></th></tr></thead>';
+    var bd=document.createElement('tbody');
+    g.items.forEach(function(it,ix){
+      var tr=document.createElement('tr');if(it.d)tr.className='dn';
+      var a=document.createElement('td'),b=document.createElement('td'),d=document.createElement('td');
+      var ck=document.createElement('button');ck.className='ck'+(it.d?' done':'');ck.textContent=it.d?'✓':'';
+      ck.setAttribute('aria-label','Отметить');ck.onclick=function(){it.d=!it.d;saveGoals()};
+      b.textContent=it.x;
+      var x=document.createElement('button');x.className='ck';x.textContent='×';x.setAttribute('aria-label','Удалить пункт');
+      x.onclick=function(){g.items.splice(ix,1);saveGoals()};
+      a.appendChild(ck);d.appendChild(x);tr.appendChild(a);tr.appendChild(b);tr.appendChild(d);bd.appendChild(tr);
+    });
+    tb.appendChild(bd);
+    var ft=document.createElement('tfoot'),fr=document.createElement('tr');
+    var f1=document.createElement('td'),f2=document.createElement('td'),f3=document.createElement('td');
+    var inp=document.createElement('input');inp.placeholder='Что потребуется для цели…';
+    function addItem(){var v=inp.value.trim();if(!v)return;g.items.push({x:v,d:false});focusId=g.id;saveGoals()}
+    inp.onkeydown=function(e){if(e.key==='Enter')addItem()};
+    var pb=document.createElement('button');pb.className='ck';pb.textContent='+';pb.setAttribute('aria-label','Добавить пункт');pb.onclick=addItem;
+    f2.appendChild(inp);f3.appendChild(pb);fr.appendChild(f1);fr.appendChild(f2);fr.appendChild(f3);ft.appendChild(fr);tb.appendChild(ft);
+    c.appendChild(tb);
+    var row=document.createElement('div');row.className='row';
+    var del=document.createElement('button');del.textContent='Удалить цель';
+    del.onclick=function(){
+      if(del.dataset.sure){goals=goals.filter(function(q){return q.id!==g.id});saveGoals()}
+      else{del.dataset.sure=1;del.textContent='Точно?';setTimeout(function(){del.dataset.sure='';del.textContent='Удалить цель'},2500)}
+    };
+    row.appendChild(del);c.appendChild(row);box.appendChild(c);
+    if(focusId===g.id)setTimeout(function(){inp.focus()},0);
+  });
+  focusId=null;
+}
+renderGoals();
+
+/* Падающие звёзды */
+(function(){
+  var cv=$('bg'),cx=cv.getContext('2d'),W=0,H=0,stars=[],dots=[],dark=false,last=0,next=0,chk=-2000;
+  function size(){
+    var dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    dots=[];for(var i=0,n=Math.round(W*H/9000);i<n;i++)dots.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.4,p:Math.random()*6.28,s:.6+Math.random()*1.6});
+  }
+  function theme(){var c=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255,255,255];dark=(+c[0]+ +c[1]+ +c[2])/3<128}
+  function spawn(){
+    var ang=(.3+Math.random()*.35),v=260+Math.random()*220,sz=.6+Math.random()*1.9;
+    stars.push({x:W*(.15+Math.random()*1.05),y:-40,vx:-Math.sin(ang)*v,vy:Math.cos(ang)*v,len:(70+Math.random()*110)*(.7+sz*.35),v:v,sz:sz});
+  }
+  function frame(t){
+    var dt=Math.min((t-last)/1000,.05);last=t;
+    if(t-chk>1000){theme();chk=t}
+    if(t>next){spawn();next=t+350+Math.random()*850}
+    cx.clearRect(0,0,W,H);
+    dots.forEach(function(d){
+      var a=.4+.5*(Math.sin(t/1000*d.s+d.p)+1)/2;
+      cx.fillStyle=dark?'rgba(255,220,235,'+a+')':'rgba(255,100,155,'+a+')';
+      cx.beginPath();cx.arc(d.x,d.y,d.r,0,6.283);cx.fill();
+    });
+    stars=stars.filter(function(s){
+      s.x+=s.vx*dt;s.y+=s.vy*dt;
+      if(s.y-s.len>H||s.x<-s.len)return false;
+      var ux=s.vx/s.v,uy=s.vy/s.v,tx=s.x-ux*s.len,ty=s.y-uy*s.len;
+      var g=cx.createLinearGradient(tx,ty,s.x,s.y);
+      g.addColorStop(0,dark?'rgba(255,200,225,0)':'rgba(255,80,140,0)');
+      g.addColorStop(1,dark?'rgba(255,235,245,1)':'rgba(255,40,115,1)');
+      cx.strokeStyle=g;cx.lineWidth=1.2+s.sz*1.4;cx.lineCap='round';cx.shadowBlur=10+s.sz*6;cx.shadowColor=dark?'#ffb3d1':'#ff3d8b';
+      cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(s.x,s.y);cx.stroke();
+      cx.shadowBlur=14+s.sz*8;cx.shadowColor=dark?'#ffd0e3':'#ff2f85';
+      cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,1.2+s.sz*1.3,0,6.283);cx.fill();
+      cx.shadowBlur=0;
+      return true;
+    });
+    requestAnimationFrame(frame);
+  }
+  size();addEventListener('resize',size);
+  spawn();requestAnimationFrame(frame);
+})();
+
+/* Старт */
+openDB().then(async function(){
+  renderGal();
+  var id=lsGet('musicId',null);
+  if(id!=null){var m=await getM(id);if(m){await setupAudio(m.blob);tryPlay()}}
+});
+renderNotes();
+</script>
+</body>
+</html>
